@@ -1,0 +1,144 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f5f9fc;
+    color: #1e2a3e;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.highlight {
+    color: #ffaa33;
+}
+
+.header {
+    background: linear-gradient(135deg, #0b3b3f 0%, #1a5f6b 100%);
+    color: white;
+    padding: 1rem 0;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.logo h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.logo h1 i {
+    margin-right: 8px;
+    color: #ffaa33;
+}
+
+.logo p {
+    font-size: 0.8rem;
+    opacity: 0.85;
+}
+
+.btn-primary {
+    background: #1a5f6b;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.8rem;
+    border-radius: 40px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 1rem;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary:hover {
+    background: #0e454f;
+    transform: scale(1.02);
+}
+
+.btn-outline-light {
+    border: 1.5px solid white;
+    padding: 0.5rem 1.2rem;
+    border-radius: 40px;
+    background: transparent;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-outline-light:hover {
+    background: white;
+    color: #1a5f6b;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.8rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.status-pending {
+    background: #fed7aa;
+    color: #9b4a00;
+}
+
+.status-progress {
+    background: #bfdbfe;
+    color: #1e3a8a;
+}
+
+.status-resolved {
+    background: #c8e6df;
+    color: #1f5f4c;
+}
+
+main {
+    flex: 1;
+}
+
+footer {
+    background: #0b2d32;
+    color: #b6d0d6;
+    padding: 2rem 0;
+    text-align: center;
+    margin-top: 3rem;
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}

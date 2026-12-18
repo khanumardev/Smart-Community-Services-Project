@@ -1,0 +1,156 @@
+<!-- frontend/citizen-dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Dashboard - Smart Community Service</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/citizen-dashboard.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <h1><i class="fas fa-city"></i> SmartCommunity</h1>
+                <p>Citizen Dashboard</p>
+            </div>
+            <div class="nav-links">
+                <a href="#" data-nav="home" class="active">Home</a>
+                <a href="#" data-nav="report">Report Issue</a>
+                <a href="#" data-nav="track">Track Status</a>
+                <a href="#" data-nav="history">My History</a>
+                <button id="logoutBtn" class="btn-outline-light"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="welcome-banner">
+                <h2>Welcome, <span id="userName">Citizen</span>! 👋</h2>
+                <p>Together we can build a smarter, cleaner community. Report issues, track progress, and make a difference.</p>
+            </div>
+
+            <section id="homeSection" class="section">
+                <div class="citizen-stats-grid">
+                    <div class="stat-card-small">
+                        <i class="fas fa-flag-checkered"></i>
+                        <div><span id="citizenTotalReports">0</span><p>My Reports</p></div>
+                    </div>
+                    <div class="stat-card-small">
+                        <i class="fas fa-check-circle"></i>
+                        <div><span id="citizenResolvedReports">0</span><p>Resolved</p></div>
+                    </div>
+                    <div class="stat-card-small">
+                        <i class="fas fa-clock"></i>
+                        <div><span id="citizenPendingReports">0</span><p>In Progress</p></div>
+                    </div>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-flag-checkered"></i></div>
+                        <h3>Report Issues Fast</h3>
+                        <p>Easily submit problems like garbage, broken lights, water leakage or road damage.</p>
+                        <button class="btn-primary btn-small" data-nav="report">Report Now →</button>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                        <h3>Real-time Tracking</h3>
+                        <p>Track your complaint status: Pending → In-Progress → Resolved.</p>
+                        <button class="btn-primary btn-small" data-nav="track">Track Status →</button>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-history"></i></div>
+                        <h3>My History</h3>
+                        <p>View all your past complaints and their current resolution status.</p>
+                        <button class="btn-primary btn-small" data-nav="history">View History →</button>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h3><i class="fas fa-clock"></i> Recent Community Reports</h3>
+                    <div id="recentCommunityList" class="complaints-list"></div>
+                </div>
+            </section>
+
+            <section id="reportSection" class="section" style="display: none;">
+                <div class="form-container">
+                    <h2 class="section-title">Report a Community Issue</h2>
+                    <form id="reportForm" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label><i class="fas fa-heading"></i> Title *</label>
+                            <input type="text" id="issueTitle" placeholder="e.g., Broken streetlight on Main Road" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-align-left"></i> Description *</label>
+                            <textarea rows="4" id="issueDesc" placeholder="Detailed description of the problem..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-map-marker-alt"></i> Location *</label>
+                            <input type="text" id="issueLocation" placeholder="e.g., Sector B, near City Park">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-tag"></i> Category *</label>
+                            <select id="issueCategory">
+                                <option value="Garbage">🗑️ Garbage / Waste</option>
+                                <option value="Streetlight">💡 Broken Streetlight</option>
+                                <option value="Water Leakage">💧 Water Leakage</option>
+                                <option value="Road Damage">🛣️ Road Damage</option>
+                                <option value="Other">📌 Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-image"></i> Upload Image *</label>
+                            <div class="image-upload-area" id="imageUploadArea">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Click or drag image to upload</p>
+                                <input type="file" id="issueImage" accept="image/jpeg,image/png,image/jpg,image/gif" required>
+                                <small>Supported formats: JPG, PNG, GIF (Max 5MB)</small>
+                            </div>
+                            <div id="imagePreview" class="image-preview" style="display: none;">
+                                <img id="previewImg" src="#" alt="Preview">
+                                <button type="button" id="removeImageBtn" class="remove-image-btn"><i class="fas fa-times"></i> Remove</button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary"><i class="fas fa-paper-plane"></i> Submit Report</button>
+                    </form>
+                    <div id="reportFeedback" class="feedback-message"></div>
+                </div>
+            </section>
+
+            <section id="trackSection" class="section" style="display: none;">
+                <div class="track-container">
+                    <h2 class="section-title">Track Your Complaint</h2>
+                    <div class="track-search">
+                        <input type="text" id="trackId" placeholder="Complaint ID (e.g., #C1001)">
+                        <button id="searchComplaintBtn" class="btn-primary"><i class="fas fa-search"></i> Track</button>
+                    </div>
+                    <div id="trackResult" class="complaints-list"></div>
+                </div>
+            </section>
+
+            <section id="historySection" class="section" style="display: none;">
+                <div class="history-container">
+                    <h2 class="section-title">My Complaint History</h2>
+                    <div id="userComplaintsList" class="complaints-list"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 Smart Community Service Web — GCMS Sangota, Swat | Transparency • Accountability • Smart Solutions</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/base.js"></script>
+    <script src="js/citizen-dashboard.js"></script>
+</body>
+</html>
